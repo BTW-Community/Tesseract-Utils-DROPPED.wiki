@@ -9,7 +9,7 @@ My advice is to mess with every features to figure out how to use them. Practice
 # What does it add exactly ?
 
 Here is a raw list of every feature:
-## 1. [Commands](https://github.com/DraViGen/BtW-Tesseract_Utils/wiki/Commands)
+## 1. [Commands](https://github.com/BTW-Community/Tesseract-Utils/wiki/Commands)
 
 - Reworked /give
 - Reworked /kill
@@ -39,7 +39,7 @@ Here is a raw list of every feature:
 - Shape tool: spawn shape (any item can become a shape tool)
 
 
-## 3. [Configs](https://github.com/DraViGen/BtW-Tesseract_Utils/wiki/Configs)
+## 3. [Configs](https://github.com/BTW-Community/Tesseract-Utils/wiki/Configs)
 - Insta-place
 - Insta-break
 - No flight momentum
@@ -84,7 +84,7 @@ You can statt or stop MC's music by pressing corresponding keybind (default: M t
 - Stop music: L
 - Buildmode: ALT
 
-## 6. [Buildmode](https://github.com/DraViGen/BtW-Tesseract_Utils/wiki/Buildmode)
+## 6. [Buildmode](https://github.com/BTW-Community/Tesseract-Utils/wiki/Buildmode)
 Buildmode can be accessed by pressing **ALT**. 
 
 Beware, when buildmode is ON most unrelated actions and tools are disabled, use the Normal mode to use them.
