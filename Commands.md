@@ -23,13 +23,13 @@
 
 ## Advanced command usage:
 
-When placing multiple block using // set, // replace, // shape, // line, etc:
-- ";" can be added after an ID to add another block in the blocks added, example: // set stone;obsidian = will place stone and obsidian in the same proportion in the selection.
-- ":" can be added after the ID to choose the previous ID proportion, example: // set stone:5;obsidian:15 = will place stone and obsidian with a ratio of 5/15 (1/3), meaning on average when 1 stone is placed, 3 obsidian is placed in the selection. 
+When placing multiple block using /edit set, /edit replace, /edit shape, /edit line, etc:
+- ";" can be added after an ID to add another block in the blocks added, example: /edit set stone;obsidian = will place stone and obsidian in the same proportion in the selection.
+- ":" can be added after the ID to choose the previous ID proportion, example: /edit set stone:5;obsidian:15 = will place stone and obsidian with a ratio of 5/15 (1/3), meaning on average when 1 stone is placed, 3 obsidian is placed in the selection. 
 
-It is possible to use everything at once but you need to follow this order: // set id/meta:%;id/meta:%;id/meta:%;etc. 
+It is possible to use everything at once but you need to follow this order: /edit set id/meta:%;id/meta:%;id/meta:%;etc. 
 
-Example: // set 1/2:75;obsidian:5;leaves/2:20 = will place 75% deepslate, 5% obsidian, 20% birch leaves in the selection.
+Example: /edit set 1/2:75;obsidian:5;leaves/2:20 = will place 75% deepslate, 5% obsidian, 20% birch leaves in the selection.
 
 
 ## Additional information:
@@ -58,6 +58,10 @@ Example: // set 1/2:75;obsidian:5;leaves/2:20 = will place 75% deepslate, 5% obs
 
 - /effect <player> <clear|set> <effect name|id> [duration] [level]
 
+## /enchant
+
+- /enchant <player> <enchant name|id> [level]
+
 ## /playsound
 
 - /playsound <sound|music> <name>
@@ -74,45 +78,54 @@ The /inv command allow you to save, load and remove previously saved inventory. 
 
 - /inv <save|load|remove|preset> <name\>
 
-## // (world edit command):
+## // or /edit (world edit command):
 
-- "// setblock <id/meta\> <x\> <y\> <z\>" : Place a block at the designed coordinate with the ID given.
-
-
-- "// set <id/meta\> [hollow|wall\] [thickness\]" : Replace a selection with blocks with the ID given. If volume specified: "hollow" create an empty box and "wall" create a wall with the top and bottom opened, both with the thickness given (if not specified, default at 1).
+- "/edit setblock <id/meta\> <x\> <y\> <z\>" : Place a block at the designed coordinate with the ID given.
 
 
-- "// shape <id/meta\> <sphere|cylinder|cube|pyramid\> <parameters\> <x\> <y\> <z\> [hollow|open\] [replace\] " : Place a shape at the coordinate with the ID given, sphere/cylinder/cube/pyramid are possible shapes, the parameters depends on which shape you use: sphere only needs one parameter= radius, the cylinder needs two= radius and height, and the cube needs three= sizeX, sizeY and sizeZ. These parameters are in the form of: 1\:1\:1. You can choose to place these shape hollowed or opened (only for the cylinder and cube shape), you can choose the thickness in this case by adding another value to the parameters (if i placed a full cylinder with a 5 radius and 3 height: parameters = 5\:3 , if place a hollow cylinder with same parameters but with a thickness of 2: parameters = 5\:3\:2). If the Y size of the pyramid shape is set to negative, it will spawn it upside down.
+- "/edit fill <id/meta\> [hollow|wall\] [thickness\]" : Replace a selection with blocks with the ID given. If volume specified: "hollow" create an empty box and "wall" create a wall with the top and bottom opened, both with the thickness given (if not specified, default at 1).
 
 
-- "// replace <id/meta\> [id/meta replaced\]" : Replace every block that are not air (if not specified) with the first ID. If second ID specified: replace only block matching the second ID.
+- "/edit shape <id/meta\> <sphere|cylinder|cube|pyramid\> <parameters\> <x\> <y\> <z\> [hollow|open\] [replace\] " : Place a shape at the coordinate with the ID given, sphere/cylinder/cube/pyramid are possible shapes, the parameters depends on which shape you use: sphere only needs one parameter= radius, the cylinder needs two= radius and height, and the cube needs three= sizeX, sizeY and sizeZ. These parameters are in the form of: 1\:1\:1. You can choose to place these shape hollowed or opened (only for the cylinder and cube shape), you can choose the thickness in this case by adding another value to the parameters (if i placed a full cylinder with a 5 radius and 3 height: parameters = 5\:3 , if place a hollow cylinder with same parameters but with a thickness of 2: parameters = 5\:3\:2). If the Y size of the pyramid shape is set to negative, it will spawn it upside down.
 
 
-- "// move <to|add\> <x\> <y\> <z\>" : If "to": move a selection to designated coords (if not specified, move to the player's coords). If "add": move a selection to the current selection coordinate + the offset specified (can be negative). Exemple: // move add 0 5 0 = move the current selection 5 block higher. // move to 0 5 0 = move the current selection to the coords: 0 5 0
+- "/edit replace <id/meta\> [id/meta replaced\]" : Replace every block that are not air (if not specified) with the first ID. If second ID specified: replace only block matching the second ID.
 
 
-- "// copy" : Copy a selection and store it temporarily.
+- "/edit rotate [reverse] ": rotate a selection clockwise or counter-clockwise.
 
 
-- "// paste [x\] [y\] [z\]" : Paste the copied area to the designated coords (if not specified: paste at the player's coords) .
+- "/edit stack <side> [count]": repeat a selection set number of time in the direction decided. The side can be "N, E, S, W, U, D" (North, East, South, West, Up, Down).
 
 
-- "// undo [amount\]" : Revert an action if done with Tesseract Utils. If specified, revert "amount" of action.
+- "/edit move <to|add\> <x\> <y\> <z\>" : If "to": move a selection to designated coords (if not specified, move to the player's coords). If "add": move a selection to the current selection coordinate + the offset specified (can be negative). Exemple: /edit move add 0 5 0 = move the current selection 5 block higher. /edit move to 0 5 0 = move the current selection to the coords: 0 5 0
 
 
-- "// redo [amount\]" : Redo an action that was reverted. If specified, redo "amount" of action
+- "/edit copy" : Copy a selection and store it temporarily.
 
 
-- "// pos1" : Select the First point of the selection with the current coords of the player.
+- "/edit paste [x\] [y\] [z\]" : Paste the copied area to the designated coords (if not specified: paste at the player's coords) .
 
 
-- "// pos2" : Select the Second point of the selection with the current coords of the player.
+- "/edit undo [amount\]" : Revert an action if done with Tesseract Utils. If specified, revert "amount" of action.
 
 
-- "// tool <sphere|cylinder|cube|pyramid\> <id/meta\> <parameters\> [replace\] [hollow|open\]" : Transform the held item as a shape tool using the specified caracteristics (for more information refer yourself to the shape command)
+- "/edit redo [amount\]" : Redo an action that was reverted. If specified, redo "amount" of action
 
 
-- "// line <id/meta\> [thickness]" : spawn a line of block connecting the first and second select
+- "/edit pos1" : Select the First point of the selection with the current coords of the player.
 
 
-- "// plane <id/meta\> [x|z] [thickness]" : spawn a surface connecting the first and second selected position. By default the plane is drawn on the X axis, but if specified it can be drawn  on the Z axis.
+- "/edit pos2" : Select the Second point of the selection with the current coords of the player.
+
+
+- "/edit posAll <x1> <y1> <z1> <x2> <y2> <z2>" : Select a box with the selected coords.
+
+
+- "/edit tool <sphere|cylinder|cube|pyramid\> <id/meta\> <parameters\> [replace\] [hollow|open\]" : Transform the held item as a shape tool using the specified caracteristics (for more information refer yourself to the shape command)
+
+
+- "/edit line <id/meta\> [thickness]" : spawn a line of block connecting the first and second select
+
+
+- "/edit plane <id/meta\> [x|z] [thickness]" : spawn a surface connecting the first and second selected position. By default the plane is drawn on the X axis, but if specified it can be drawn  on the Z axis.
