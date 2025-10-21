@@ -12,24 +12,27 @@ Here is a raw list of every feature:
 ## 1. [Commands](https://github.com/BTW-Community/Tesseract-Utils/wiki/Commands)
 
 - Reworked /give
+- Reworked /enchant
 - Reworked /kill
 - Reworked /playsound
 - Reworked /effect
 - Add a /summon command
 - Add a /inv command
-- Add a // command similar to world edit commands:
-  * // setblock
-  * // set
-  * // replace
-  * // move
-  * // copy
-  * // paste
-  * // shape
-  * // pos1
-  * // pos2
-  * // tool
-  * // line
-  * // plane
+- Add a // or /edit command similar to world edit commands:
+  * /edit setblock
+  * /edit set
+  * /edit replace
+  * /edit move
+  * /edit rotate
+  * /edit stack
+  * /edit copy
+  * /edit paste
+  * /edit shape
+  * /edit pos1
+  * /edit pos2
+  * /edit tool
+  * /edit line
+  * /edit plane
 
 ## 2. Tools
 - Wooden axe: selection tool
