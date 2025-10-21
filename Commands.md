@@ -23,7 +23,7 @@
 
 ## Advanced command usage:
 
-All commandq should be usable with a command block, world edit command can also be used. For command that need pos selections, the server can save 2 pos at once like a normal player, that way it is possible to use command blocks to fill area, etc... But one command block is needed to set the pos before running the edit command (by using /pos or /posAll)
+All commands should be usable with a command block, world edit command can also be used. For command that need pos selections, the server can save 2 pos at once like a normal player, that way it is possible to use command blocks to fill area, etc... But one command block is needed to set the pos before running the edit command (by using /pos or /posAll)
 
 When placing multiple block using /edit set, /edit replace, /edit shape, /edit line, etc:
 - ";" can be added after an ID to add another block in the blocks added, example: /edit set stone;obsidian = will place stone and obsidian in the same proportion in the selection.
